@@ -1,0 +1,5 @@
+numpy
+pillow
+opencv-python
+albumentations==2.0.8
+tqdm
