@@ -1,0 +1,150 @@
+{
+  "columns": [
+    {
+      "table": "boxes",
+      "column": "confidence",
+      "method": "wasserstein",
+      "score": 0.3547,
+      "column_threshold": 0.1,
+      "drifted": true
+    },
+    {
+      "table": "boxes",
+      "column": "box_width",
+      "method": "wasserstein",
+      "score": 0.4164,
+      "column_threshold": 0.1,
+      "drifted": true
+    },
+    {
+      "table": "boxes",
+      "column": "box_height",
+      "method": "wasserstein",
+      "score": 0.288,
+      "column_threshold": 0.1,
+      "drifted": true
+    },
+    {
+      "table": "boxes",
+      "column": "box_area",
+      "method": "wasserstein",
+      "score": 0.068,
+      "column_threshold": 0.1,
+      "drifted": false
+    },
+    {
+      "table": "boxes",
+      "column": "class_name",
+      "method": "jensenshannon",
+      "score": 0.0868,
+      "column_threshold": 0.1,
+      "drifted": false
+    },
+    {
+      "table": "images",
+      "column": "detections",
+      "method": "wasserstein",
+      "score": 0.1958,
+      "column_threshold": 0.1,
+      "drifted": true
+    },
+    {
+      "table": "images",
+      "column": "mean_confidence",
+      "method": "wasserstein",
+      "score": 1.5501,
+      "column_threshold": 0.1,
+      "drifted": true
+    }
+  ],
+  "drifted_share": 0.7143,
+  "threshold": 0.5,
+  "drift_detected": true,
+  "control_kitti_halves": {
+    "columns": [
+      {
+        "table": "boxes",
+        "column": "confidence",
+        "method": "wasserstein",
+        "score": 0.0442,
+        "column_threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "table": "boxes",
+        "column": "box_width",
+        "method": "wasserstein",
+        "score": 0.0517,
+        "column_threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "table": "boxes",
+        "column": "box_height",
+        "method": "wasserstein",
+        "score": 0.0328,
+        "column_threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "table": "boxes",
+        "column": "box_area",
+        "method": "wasserstein",
+        "score": 0.033,
+        "column_threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "table": "boxes",
+        "column": "class_name",
+        "method": "jensenshannon",
+        "score": 0.0301,
+        "column_threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "table": "images",
+        "column": "detections",
+        "method": "wasserstein",
+        "score": 0.1119,
+        "column_threshold": 0.1,
+        "drifted": true
+      },
+      {
+        "table": "images",
+        "column": "mean_confidence",
+        "method": "wasserstein",
+        "score": 0.1504,
+        "column_threshold": 0.1,
+        "drifted": true
+      }
+    ],
+    "drifted_share": 0.2857,
+    "threshold": 0.5,
+    "drift_detected": false
+  },
+  "stats": {
+    "kitti": {
+      "images": 500,
+      "detections": 2645,
+      "detections_per_image": 5.29,
+      "median_confidence": 0.839,
+      "median_box_area": 0.00667,
+      "share_car": 0.818,
+      "share_pedestrian": 0.109,
+      "share_cyclist": 0.044,
+      "share_truck": 0.029
+    },
+    "bdd100k": {
+      "images": 1000,
+      "detections": 4588,
+      "detections_per_image": 4.59,
+      "median_confidence": 0.752,
+      "median_box_area": 0.00753,
+      "share_car": 0.892,
+      "share_pedestrian": 0.079,
+      "share_truck": 0.016,
+      "share_cyclist": 0.013
+    }
+  }
+}
