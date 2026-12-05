@@ -1,0 +1,6 @@
+SIMULATED RETRAINING (DRY RUN). No model was trained, registered or deployed.
+Trigger: drifted share 0.7143 >= threshold 0.5
+Would run (not executed):
+  python train.py --img 640 --batch 16 --epochs 20 --data <new_data>.yaml --weights best.pt
+  python val.py --weights <new_best>.pt --data bdd.yaml --img 640
+  register and redeploy only if the new model passes evaluation (not implemented)

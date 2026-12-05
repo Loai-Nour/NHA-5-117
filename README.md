@@ -171,6 +171,18 @@ Label mapping decisions:
 - BDD100K: person/pedestrian to pedestrian, rider to cyclist; bike, motor, train and traffic light are ignored.
 - All classes are exported for every image (not only each slice's own classes), so unlabeled cars do not become background.
 
+### Where the files are
+
+Amazon S3, region eu-north-1: `s3://nha-5-117-av-detection-300709608290/`
+
+| Path | Contents |
+|---|---|
+| `models/` | `best.pt`, `best.onnx` |
+| `data/` | `manifest.txt` (74 KB), `results.txt` (6 KB) (stored as .txt, not .csv) |
+| `notebooks/` | the Kaggle notebook |
+
+Ask Karim for access. Never commit AWS keys (see CONTRIBUTING.md).
+
 ## Implemented / simulated / not done
 
 | Item | Status | Note |
@@ -185,8 +197,10 @@ Label mapping decisions:
 | `traffic_sign` and `obstacle` classes | Not done | Future work |
 | ECA / SE attention variants | Not done | Cited, not implemented |
 | Demo app | TODO (owner: Logain) | Fill in status |
-| Evidently drift report, GitHub Actions workflow | TODO (owner: Mazen) | Fill in status; any dry-run retraining must be labelled "simulated" |
-| AWS (S3 and endpoint or training job) | TODO (owner: Karim, Logain) | State honestly what ran on AWS and what ran on Kaggle |
+| Evidently drift report, GitHub Actions workflow | TODO (owner: Mariam) | Fill in status; any dry-run retraining must be labelled "simulated" |
+| Amazon S3 storage for the model, results and notebook | Implemented (Karim) | Private, encrypted bucket in eu-north-1, see "Where the files are". An AWS Zero-Spend budget alert is active. The KITTI and BDD100K images are not stored there |
+| SageMaker endpoint | Created and deleted after testing (Logain) | av-detection-onnx-ep-1796249503, ml.m5.large, eu-north-1; the deletion is recorded in AWS CloudTrail (2 Dec 2026). TODO: invocation result and latency |
+| SageMaker training job | Not done | Training, validation and export ran on Kaggle (Tesla T4) |
 
 ## Problems encountered and how we solved them
 
